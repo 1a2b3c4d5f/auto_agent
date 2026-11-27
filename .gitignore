@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日志
+logs/*.log
+logs/*.txt
+
+# 模板图片（体积大，按需截取，不入库）
+templates/*.png
+templates/*.jpg
+templates/*.bmp
+
+# 截图临时文件
+*.png
+!templates/.gitkeep
+!logs/.gitkeep
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 配置中的敏感信息（如有）
+config.local.yaml

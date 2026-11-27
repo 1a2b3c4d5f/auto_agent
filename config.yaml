@@ -1,0 +1,180 @@
+# 造梦西游OL Agent 配置文件
+
+# ADB 连接配置
+adb:
+  # 模拟器 ADB 端口（常见模拟器默认端口）：
+  #   MuMu:    7555 / 16384
+  #   雷电:    5555 / 5557
+  #   BlueStacks: 5555
+  #   夜神:    62001
+  #   逍遥:    21503
+  # 留空则使用第一个已连接设备
+  device: ""
+  # ADB 路径，留空则使用 PATH 中的 adb
+  adb_path: ""
+  # 截图保存临时路径
+  screenshot_path: "/tmp/zmxy_screenshot.png"
+  # 操作间延迟（秒），防止过快被检测
+  action_delay: 0.8
+  # 截图延迟（秒）
+  screenshot_delay: 1.0
+
+# 模拟器分辨率（影响坐标计算）
+resolution:
+  width: 960
+  height: 540
+  dpi: 240
+
+# 模板图片目录
+templates_dir: "templates"
+
+# 日志配置
+logging:
+  level: "INFO"        # DEBUG / INFO / WARNING / ERROR
+  file: "logs/agent.log"
+  console: true
+
+# 闪退检测与自动重登配置
+crash_recovery:
+  # 游戏包名（4399渠道默认）
+  package: "com.zmxyol.union"
+  # 启动 Activity（可选）
+  activity: "com.zmxyol.union.UnityPlayerActivity"
+  # 最大重启尝试次数
+  max_restart_retries: 5
+  # 重启冷却时间（秒）
+  restart_cooldown: 30
+  # 健康检查间隔（秒）
+  health_check_interval: 10
+  # 登录超时（秒）
+  login_timeout: 120
+  # 最大连续闪退次数（超过则停止）
+  max_consecutive_crashes: 10
+
+# 登录验证失效重新登录配置
+relogin:
+  # 是否启用登录验证失效检测
+  enabled: true
+  # 检测间隔（秒），在健康检查循环中每N秒检测一次
+  check_interval: 15
+  # 重新登录最大尝试次数
+  max_retries: 3
+  # 重新登录超时（秒）
+  timeout: 180
+  # 重新登录冷却时间（秒），防止频繁重登
+  cooldown: 60
+  # 最大连续重登失败次数（超过则尝试完整重启）
+  max_consecutive_failures: 5
+
+# 任务配置
+tasks:
+  # 任务执行顺序（full 模式）
+  order:
+    - sign_in
+    - bounty
+    - daily_check
+    - dragon_palace
+    - reincarnation
+    - climb_mountain
+    - dungeon
+
+  # 签到任务
+  sign_in:
+    enabled: true
+    max_retries: 3
+
+  # 悬赏任务
+  bounty:
+    enabled: true
+    max_retries: 3
+    # 自动选择最高星级悬赏
+    prefer_high_star: true
+    # 最多完成次数
+    max_count: 5
+
+  # 日常任务
+  daily_check:
+    enabled: true
+    max_retries: 3
+
+  # 副本任务
+  dungeon:
+    enabled: true
+    max_retries: 5
+    # 默认刷的副本
+    default_stage: "天庭"
+    # 默认刷的次数
+    default_count: 10
+    # 战斗超时时间（秒）
+    battle_timeout: 120
+
+  # 自动刷龙宫
+  dragon_palace:
+    enabled: true
+    max_retries: 5
+    # 默认刷龙宫1（适合挂机升级）
+    stage: "龙宫1"
+    # 默认刷20次
+    count: 20
+    # 战斗超时（秒）
+    battle_timeout: 180
+    # 是否使用三倍经验药
+    use_exp_potion: false
+    # 自动拾取掉落
+    auto_pickup: true
+    # 技能释放间隔（秒）
+    skill_interval: 2.0
+    # 技能槽位序列（普攻、技能1-4、大招）
+    skill_slots: [1, 2, 3, 4, 5]
+
+  # 八道轮回
+  reincarnation:
+    enabled: true
+    max_retries: 3
+    # 最多挑战轮数（八道轮回每天有次数限制）
+    max_rounds: 8
+    # 战斗超时（秒）
+    battle_timeout: 180
+    # 死亡后是否自动复活
+    auto_revive: false
+    # 最多复活次数
+    revive_max: 3
+    # 技能释放间隔（秒）
+    skill_interval: 2.0
+    # 技能槽位序列
+    skill_slots: [1, 2, 3, 4, 5]
+
+  # 爬山 + 剑阵升阶
+  climb_mountain:
+    enabled: true
+    max_retries: 5
+    # 默认山副本（须弥山/不周山）
+    mountain: "不周山"
+    # 爬山次数
+    climb_count: 10
+    # 战斗超时（秒）
+    battle_timeout: 180
+    # 技能释放间隔（秒）
+    skill_interval: 2.0
+    # 技能槽位序列
+    skill_slots: [1, 2, 3, 4, 5]
+    # 剑阵自动升阶
+    auto_upgrade_sword: true
+    # 升阶最大尝试次数
+    upgrade_max_attempts: 5
+    # 升阶策略：soul_weapon(吞噬魂器) / law_essence(消耗法灵精魄)
+    upgrade_strategy: "soul_weapon"
+
+# 全局超时（秒）
+global_timeout: 3600
+
+# 异常恢复配置
+recovery:
+  # 检测卡住的最大次数
+  max_stuck_count: 5
+  # 卡住后等待时间（秒）
+  stuck_wait: 10
+  # 自动返回主界面
+  auto_go_home: true
+  # 闪退自动重启
+  auto_restart_on_crash: true
